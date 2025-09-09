@@ -3,7 +3,7 @@ import os
 
 def run(in_file="data/CRYPTO16_17.csv", out_file="data/cleaned.csv"):
     if not os.path.exists(in_file):
-        print(f"❌ Error: Input file not found at {in_file}")
+        print(f"Error: Input file not found at {in_file}")
         print("Please make sure the file is uploaded to the current directory.")
         return False
 
@@ -28,11 +28,11 @@ def run(in_file="data/CRYPTO16_17.csv", out_file="data/cleaned.csv"):
     df[num_cols] = df[num_cols].fillna(df[num_cols].median())
 
     df.to_csv(out_file, index=False)
-    print("✅ Saved cleaned data to", out_file)
+    print("Saved cleaned data to", out_file)
     return True
 
 def test_preprocess():
-    print("✅ Preprocessing script ran successfully!")
+    print("Preprocessing script ran successfully!")
 
 if __name__ == "__main__":
     if run():  # Only run test if preprocessing succeeded

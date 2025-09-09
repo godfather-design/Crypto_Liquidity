@@ -1,10 +1,10 @@
 import pandas as pd
 import joblib
+import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error, r2_score
-import numpy as np
 
 try:
     from xgboost import XGBRegressor
@@ -12,17 +12,26 @@ try:
 except Exception:
     XGB_AVAILABLE = False
 
+# Import project config
+from config.config import DATA_PATH, MODEL_PATH, REPORTS_DIR
 
-def run(in_file="data/features.csv", out_model="models/best_model.pkl"):
+
+def train_model():
+    """
+    Train multiple ML models, evaluate them, and save the best one.
+    """
     # Load dataset
-    df = pd.read_csv(in_file)
+    df = pd.read_csv(DATA_PATH)
 
-    # ✅ Features (independent variables)
+    # Features
     feature_cols = [c for c in ["volume", "MA_7", "MA_30", "Volatility_7"] if c in df.columns]
+    if not feature_cols:
+        raise ValueError("No valid feature columns found in dataset!")
 
-    # ✅ Target (dependent variable → what we want to predict)
+    # Target
+    if "Liquidity_Ratio" not in df.columns:
+        raise ValueError("Target column 'Liquidity_Ratio' not found in dataset!")
     y = df["Liquidity_Ratio"]
-
     X = df[feature_cols]
 
     # Train/Test split
@@ -33,7 +42,7 @@ def run(in_file="data/features.csv", out_model="models/best_model.pkl"):
     # Models to compare
     models = {
         "LinearRegression": LinearRegression(),
-        "RandomForest": RandomForestRegressor(n_estimators=100, random_state=42)
+        "RandomForest": RandomForestRegressor(n_estimators=100, random_state=42),
     }
     if XGB_AVAILABLE:
         models["XGBoost"] = XGBRegressor(
@@ -45,7 +54,7 @@ def run(in_file="data/features.csv", out_model="models/best_model.pkl"):
     best_name = None
     results = {}
 
-    # Train and evaluate models
+    # Train and evaluate
     for name, model in models.items():
         model.fit(X_train, y_train)
         preds = model.predict(X_test)
@@ -59,14 +68,16 @@ def run(in_file="data/features.csv", out_model="models/best_model.pkl"):
             best_model = model
             best_name = name
 
-    # ✅ Save best model + feature list
-    joblib.dump({"model": best_model, "features": feature_cols}, out_model)
-    print(f"✅ Saved best model ({best_name}) to {out_model}")
+    # Save best model
+    joblib.dump({"model": best_model, "features": feature_cols}, MODEL_PATH)
+    print(f" Saved best model ({best_name}) to {MODEL_PATH}")
 
-    # Save comparison results
-    pd.DataFrame(results).T.to_csv("reports/model_comparison.csv")
-    print("📊 Saved comparison to reports/model_comparison.csv")
+    # Save results
+    pd.DataFrame(results).T.to_csv(f"{REPORTS_DIR}/model_comparison.csv")
+    print(f" Saved comparison to {REPORTS_DIR}/model_comparison.csv")
+
+    return best_model, results
 
 
 if __name__ == "__main__":
-    run()
+    train_model()

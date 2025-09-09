@@ -25,11 +25,11 @@ def run(in_file="data/cleaned.csv", out_file="data/features.csv"):
     df = df.dropna().reset_index(drop=True)
 
     df.to_csv(out_file, index=False)
-    print("✅ Saved features to", out_file)
+    print("Saved features to", out_file)
     return True
 
 def test_feature_engineering():
-    print("✅ Feature Engineering script ran successfully!")
+    print("Feature Engineering script ran successfully!")
 
 if __name__ == "__main__":
     if run():   # Only test if feature engineering succeeded

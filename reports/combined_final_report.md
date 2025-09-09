@@ -28,7 +28,7 @@ The goal is to help **traders and exchanges** detect liquidity risks early and i
 - Renamed percentage change columns for consistency:  
   - `1h → pct_1h`, `24h → pct_24h`, `7d → pct_7d`, `24h_volume → volume`  
 - Filled missing values in numeric columns using **median imputation**  
-- Output saved as: `data/cleaned.csv` ✅  
+- Output saved as: `data/cleaned.csv` 
 
 ---
 
@@ -50,7 +50,7 @@ From `cleaned.csv`, the following features were engineered:
 - **Liquidity_Ratio** → `volume / (30-day rolling mean of volume)`  
 
 NaN values introduced by rolling windows were dropped.  
-Final dataset saved as: `data/features.csv` ✅  
+Final dataset saved as: `data/features.csv` 
 
 ---
 

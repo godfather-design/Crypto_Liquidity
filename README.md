@@ -13,7 +13,7 @@ The goal is to detect liquidity crises early so that traders and exchanges can m
 ## Dataset
 - Historical cryptocurrency price and trading volume data (2016–2017).  
 - Source: [Google Drive Dataset](https://drive.google.com/drive/folders/10BRgPip2Zj_56is3DilJCowjfyT6E9AM)  
-
+- Here, i have merge the both files provided in the link in orede to have more done to compare. 
 ---
 
 ## Project Workflow
@@ -35,16 +35,41 @@ The goal is to detect liquidity crises early so that traders and exchanges can m
 ```
 
 Crypto-Liquidity/
-│── data/                  # Dataset
-│── models/                # Trained models
-│── reports/               # EDA, HLD, LLD, Final Report
-│── src/                   # Python source code
-│    ├── preprocess.py
-│    ├── feature\_engineering.py
-│    ├── training\_models.py
-│    ├── app\_streamlit.py
-│── requirements.txt       # Dependencies
+│── app.py                 # Entry point for Streamlit app
+│── requirements.txt       # Python dependencies
+│── setup.py               # Package setup file
 │── README.md              # Project documentation
+│
+├── config/
+│   └── config.py          # Centralized configuration (paths, settings)
+│
+├── data/
+│   └── feature.csv        # Input dataset
+│
+├── logs/
+│   └── app.log            # App logs
+│
+├── models/
+│   └── best\_model.pkl     # Trained ML model
+│
+├── reports/
+│   ├── metrics.json       # Model evaluation reports
+│   ├── model\_comparison.csv
+│   ├── HLD.md             # High-Level Design
+│   ├── LLD.md             # Low-Level Design
+│   └── Final\_Report.md
+│
+├── scripts/
+│   └── train\_model.py     # Script to train and save the model
+│
+├── src/
+│   ├── app\_streamlit.py   # Streamlit app logic
+│   ├── feature\_engineering.py # Feature engineering functions
+│   ├── preprocess.py      # Data preprocessing utilities
+│   └── training\_models.py # Model training utilities
+│
+└── utils/
+└── logger.py          # Logging utility
 
 ````
 
@@ -52,19 +77,19 @@ Crypto-Liquidity/
 
 ## Installation & Setup
 
-### 1. Clone Repository (or Download Zip)
+### 1️ Clone Repository (or Download Zip)
 ```bash
 git clone https://github.com/godfather-design/Crypto_Liquidity.git
-cd crypto-liquidity
+cd Crypto-Liquidity
 ````
 
-### 2. Create Virtual Environment
+### 2️ Create Virtual Environment
 
 ```bash
 python -m venv crypto_liquidity
 ```
 
-### 3. Activate Environment
+### 3️ Activate Environment
 
 * **Windows (PowerShell):**
 
@@ -77,7 +102,7 @@ python -m venv crypto_liquidity
   source crypto_liquidity/bin/activate
   ```
 
-### 4. Install Dependencies
+### 4️ Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -85,19 +110,25 @@ pip install -r requirements.txt
 
 ---
 
-## Run the Project
+## Usage
 
 ### Train Model
 
 ```bash
-python src/training_models.py
+python scripts/train_model.py
 ```
+
+* Model will be saved to: `models/best_model.pkl`
+* Evaluation metrics will be stored in: `reports/metrics.json`
 
 ### Run Streamlit App
 
 ```bash
-streamlit run src/app_streamlit.py
+streamlit run app.py
 ```
+
+* Local URL: `http://localhost:8501`
+* Network URL: `http://<your-ip>:8501`
 
 ---
 
@@ -105,8 +136,8 @@ streamlit run src/app_streamlit.py
 
 * Models tested: Linear Regression, Random Forest, XGBoost.
 * Metrics: **R² Score**, **RMSE**.
-* Best model saved in `models/best_model.pkl`.
-* Comparison available in `reports/model_comparison.csv`.
+* Best model saved in: `models/best_model.pkl`
+* Model comparison results in: `reports/model_comparison.csv`
 
 ---
 
@@ -122,7 +153,34 @@ streamlit run src/app_streamlit.py
 
 ---
 
+## Tech Stack
+
+* **Python 3.8+**
+* **Pandas, NumPy** (data handling)
+* **Scikit-learn** (ML model training)
+* **XGBoost, Random Forest**
+* **Joblib** (model persistence)
+* **Streamlit** (interactive UI)
+
+---
+
+## Logging
+
+All app interactions and predictions are logged in:
+
+```
+logs/app.log
+```
+
+---
+
 ## Author
 
 **Ritesh Kumar**
-[riteshr2140@gmail.com]
+ \[[riteshr2140@gmail.com](mailto:riteshr2140@gmail.com)]
+
+---
+
+## License
+
+This project is licensed under the MIT License.
